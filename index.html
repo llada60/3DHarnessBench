@@ -81,17 +81,29 @@
         <section class="section container" id="abstract">
             <h2>Abstract</h2>
             <p class="abstract-text">We introduce <b>3DHarnessBench</b>, a benchmark that evaluates the agentic ability
-                of frontier vision-language models (VLMs) to recover 3D geometry as Blender Python code from a variety
-                of inputs. Unlike previous frameworks that prompt the VLMs with a fixed input (e.g., a single rendering
-                or a text description), 3DHarnessBench evaluates four separate harness settings that progressively
-                enable active agentic exploration, facilitated by recent Blender MCP functionality. Our hierarchy from
-                <b>Single-view</b>, <b>Multi-view</b>, <b>Active Visual</b> (arbitrary viewpoint access), and <b>Full 3D
-                    Interaction</b> (complete access to the target object through Blender function calls) probes the
-                models’ abilities in both visual perception and active inference, tool calling, and self-correction. We
-                observe that the ability of all frontier models to recover 3D geometry improves significantly with
-                richer function call access, although the improvements are strongly model-dependent, revealing highly
-                uneven agentic 3D-to-code capabilities. We will release the benchmark, code, outputs, and agent
-                trajectories for reproducible 3D evaluation.
+                of frontier vision-language models (VLMs) to
+                recover 3D geometry as Blender Python code from various inputs. Unlike previous works that prompt the
+                VLMs with a
+                fixed input (e.g., a single rendering or a text description), 3DHarnessBench evaluates four separate
+                harness
+                settings that progressively enable agentic exploration, facilitated by recent Blender MCP functionality.
+                Our
+                hierarchy
+                from <b>Single-view</b>, <b>Multi-view</b>, <b>Active Visual</b> (arbitrary viewpoint access), and
+                <b>Full 3D Interaction</b>
+                (complete access to
+                the target object through Blender function calls) probes the models' abilities in both visual perception
+                and
+                active inference, tool calling, and self-correction. We evaluate eleven frontier VLM agents from 3D
+                object to
+                static 3D character reconstruction. To the best of our knowledge, <b>we are the first work to explore
+                    agentic 3D
+                    reconstruction through different levels of 3D target access</b>. We observe that the ability of all
+                frontier
+                models to
+                recover 3D geometry improves significantly with richer target access, although the improvements are
+                strongly
+                model-dependent revealing highly uneven agentic 3D-to-code capabilities.
             </p>
         </section>
         <!-- 3. INTERACTIVE RESULTS GALLERY -->
@@ -113,13 +125,20 @@
                     <button class="tab"
                         data-caption="FlowerPlant — stronger agents recover the multi-part arrangement of stems, leaves, and blossoms."
                         data-img="assets/figures/FlowerPlantFactory_visualization.png">FlowerPlant</button>
+                    <button class="tab" data-caption="Character1"
+                        data-img="assets/figures/model_visualization_O.png">Character1</button>
+                    <button class="tab" data-caption="Character2"
+                        data-img="assets/figures/model_visualization_1.png">Character2</button>
+                    <button class="tab" data-caption="Character3"
+                        data-img="assets/figures/model_visualization_5.png">Character3</button>
                 </div>
-                <figure class="gallery-view">
-                    <img alt="Qualitative reconstruction comparison" id="galleryImage"
-                        src="assets/figures/bird_visualization.png" />
-                    <!-- <figcaption id="galleryCaption">Bird — Active Visual and Full 3D Interaction help stronger agents
+            </div>
+            <figure class="gallery-view">
+                <img alt="Qualitative reconstruction comparison" id="galleryImage"
+                    src="assets/figures/bird_visualization.png" />
+                <!-- <figcaption id="galleryCaption">Bird — Active Visual and Full 3D Interaction help stronger agents
                         recover body proportions and articulated rear structure.</figcaption> -->
-                </figure>
+            </figure>
             </div>
         </section>
         <!-- 4. OVERVIEW -->
@@ -165,11 +184,14 @@
         <!-- 6. RESULTS -->
         <section class="section container" id="results">
             <h2>Results</h2>
-            <p class="section-intro">Across 100 targets, eight frontier VLM agents, and four target-access settings,
-                richer access generally improves reconstruction quality—but the gains depend strongly on the agent.</p>
+            <p class="section-intro">We evaluate eleven VLM models on object and character reconstruction. Multi-view
+                generally improves over Single-view, while Active Visual shows that richer observations help only when
+                effectively acquired and integrated; Full 3D Interaction performs best overall. Despite these
+                improvements, current VLMs still
+                struggle to recover complex geometry, particularly under fixed-view input settings.</p>
             <div class="result-summary">
-                <div><b>100</b><span>target categories</span></div>
-                <div><b id="agentCount">8</b><span>frontier agents</span></div>
+                <div><b>100 + 10</b><span>target categories</span></div>
+                <div><b id="agentCount">11</b><span>frontier agents</span></div>
                 <div><b id="harnessCount">4</b><span>harness settings</span></div>
             </div>
             <div class="main-results-card leaderboard-card" id="leaderboard">
