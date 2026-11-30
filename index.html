@@ -13,7 +13,7 @@
     <meta content="assets/figures/teaser.png" property="og:image" />
     <title>3DHarnessBench</title>
     <link href="assets/icon.png" rel="icon" type="image/png" />
-    <link href="style.css?v=a3637fdf878e" rel="stylesheet" />
+    <link href="style.css?v=e4f228cba066" rel="stylesheet" />
 </head>
 
 <body>
@@ -191,54 +191,69 @@
                 struggle to recover complex geometry, particularly under fixed-view input settings.</p>
             <div class="result-summary">
                 <div><b>100 + 10</b><span>target categories</span></div>
-                <div><b id="agentCount">11</b><span>frontier agents</span></div>
+                <div><b>11</b><span>frontier agents</span></div>
                 <div><b id="harnessCount">4</b><span>harness settings</span></div>
             </div>
             <div class="main-results-card leaderboard-card" id="leaderboard">
                 <div class="leaderboard-head">
                     <div>
-                        <h4>Benchmark leaderboard</h4>
+                        <h4>Benchmark Leaderboard</h4>
                     </div>
                     <a class="leaderboard-data-link" href="assets/data/main_results.csv" download>Download CSV</a>
                 </div>
                 <div class="leaderboard-controls">
                     <label>
+                        <span>Task</span>
+                        <select class="leaderboard-task" aria-label="Choose a reconstruction task">
+                            <option value="object" data-results-url="assets/data/main_results.csv">Object Reconstruction</option>
+                            <option value="character" data-results-url="assets/data/character_results.csv">Character Reconstruction</option>
+                        </select>
+                    </label>
+                    <label>
                         <span>Harness</span>
-                        <select id="leaderboardHarness" aria-label="Choose a harness setting"></select>
+                        <select class="leaderboard-harness" aria-label="Choose a harness setting"></select>
                     </label>
                     <label>
                         <span>Rank by</span>
-                        <select id="leaderboardMetric" aria-label="Choose a ranking metric"></select>
+                        <select class="leaderboard-metric" aria-label="Choose a ranking metric"></select>
                     </label>
-                    <span class="leaderboard-status" id="leaderboardStatus" role="status" aria-live="polite">Loading
+                    <span class="leaderboard-status" role="status" aria-live="polite">Loading
                         latest results…</span>
                 </div>
 
                 <div class="table-scroll main-results-scroll" role="region" tabindex="0"
                     aria-label="Agent leaderboard; swipe horizontally to view all columns">
-                    <table class="main-results-table leaderboard-table" id="mainLeaderboard">
+                    <table class="main-results-table leaderboard-table">
                         <thead>
                             <tr>
                                 <th>Agent</th>
                                 <th>SigLIP-2 ↑</th>
                                 <th>DINOv2 ↑</th>
                                 <th>DINOv3 ↑</th>
-                                <th>Chamfer ↓</th>
+                                <th>Chamfer (×10⁻²) ↓</th>
                                 <th>Uni3D ↑</th>
                                 <th>Uni3D I-3D ↑</th>
                                 <th>Betti L1 ↓</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr class="setting-row setting-single">
-                                <td colspan="8"><span>S1</span> Single-view <small>one fixed observation</small></td>
+                            <tr class="setting-row setting-single"><td colspan="8">Single-view</td></tr>
+                            <tr>
+                                <td>GPT-6 Astra</td>
+                                <td>0.941</td>
+                                <td>0.808</td>
+                                <td>0.851</td>
+                                <td>1.018</td>
+                                <td>0.794</td>
+                                <td>0.345</td>
+                                <td>0.892</td>
                             </tr>
                             <tr>
                                 <td>Fable 5</td>
                                 <td>0.913</td>
                                 <td>0.731</td>
                                 <td>0.784</td>
-                                <td>0.012</td>
+                                <td>1.238</td>
                                 <td>0.733</td>
                                 <td>0.340</td>
                                 <td>0.815</td>
@@ -248,7 +263,7 @@
                                 <td>0.910</td>
                                 <td>0.704</td>
                                 <td>0.764</td>
-                                <td>0.015</td>
+                                <td>2.607</td>
                                 <td>0.725</td>
                                 <td>0.340</td>
                                 <td>0.830</td>
@@ -258,27 +273,17 @@
                                 <td>0.915</td>
                                 <td>0.714</td>
                                 <td>0.783</td>
-                                <td>0.016</td>
+                                <td>4.646</td>
                                 <td>0.715</td>
                                 <td>0.332</td>
                                 <td>1.000</td>
-                            </tr>
-                            <tr>
-                                <td>GPT-6 Astra</td>
-                                <td><b>0.941</b></td>
-                                <td><b>0.808</b></td>
-                                <td><b>0.851</b></td>
-                                <td><b>0.010</b></td>
-                                <td><b>0.794</b></td>
-                                <td>0.345</td>
-                                <td>0.892</td>
                             </tr>
                             <tr>
                                 <td>Kimi K3</td>
                                 <td>0.896</td>
                                 <td>0.664</td>
                                 <td>0.734</td>
-                                <td>0.020</td>
+                                <td>6.038</td>
                                 <td>0.678</td>
                                 <td>0.332</td>
                                 <td>0.893</td>
@@ -288,9 +293,9 @@
                                 <td>0.913</td>
                                 <td>0.731</td>
                                 <td>0.777</td>
-                                <td>0.017</td>
+                                <td>5.750</td>
                                 <td>0.740</td>
-                                <td><b>0.346</b></td>
+                                <td>0.346</td>
                                 <td>0.835</td>
                             </tr>
                             <tr>
@@ -298,30 +303,38 @@
                                 <td>0.904</td>
                                 <td>0.692</td>
                                 <td>0.756</td>
-                                <td>0.016</td>
+                                <td>5.896</td>
                                 <td>0.728</td>
                                 <td>0.335</td>
-                                <td><b>0.776</b></td>
+                                <td>0.776</td>
                             </tr>
                             <tr>
                                 <td>MiniMax M3</td>
                                 <td>0.833</td>
                                 <td>0.490</td>
                                 <td>0.576</td>
-                                <td>0.028</td>
+                                <td>7.278</td>
                                 <td>0.495</td>
                                 <td>0.263</td>
                                 <td>0.921</td>
                             </tr>
-                            <tr class="setting-row setting-multi">
-                                <td colspan="8"><span>S2</span> Multi-view <small>four fixed views</small></td>
+                            <tr class="setting-row setting-multi"><td colspan="8">Multi-view</td></tr>
+                            <tr>
+                                <td>GPT-6 Astra</td>
+                                <td>0.955</td>
+                                <td>0.859</td>
+                                <td>0.896</td>
+                                <td>0.626</td>
+                                <td>0.842</td>
+                                <td>0.349</td>
+                                <td>0.926</td>
                             </tr>
                             <tr>
                                 <td>Fable 5</td>
                                 <td>0.927</td>
                                 <td>0.760</td>
                                 <td>0.811</td>
-                                <td>0.011</td>
+                                <td>1.142</td>
                                 <td>0.764</td>
                                 <td>0.345</td>
                                 <td>0.805</td>
@@ -331,7 +344,7 @@
                                 <td>0.921</td>
                                 <td>0.738</td>
                                 <td>0.796</td>
-                                <td>0.011</td>
+                                <td>4.352</td>
                                 <td>0.748</td>
                                 <td>0.343</td>
                                 <td>0.931</td>
@@ -341,27 +354,17 @@
                                 <td>0.925</td>
                                 <td>0.764</td>
                                 <td>0.816</td>
-                                <td>0.015</td>
+                                <td>5.398</td>
                                 <td>0.745</td>
                                 <td>0.326</td>
                                 <td>1.000</td>
-                            </tr>
-                            <tr>
-                                <td>GPT-6 Astra</td>
-                                <td><b>0.955</b></td>
-                                <td><b>0.859</b></td>
-                                <td><b>0.896</b></td>
-                                <td><b>0.006</b></td>
-                                <td><b>0.842</b></td>
-                                <td><b>0.349</b></td>
-                                <td>0.926</td>
                             </tr>
                             <tr>
                                 <td>Kimi K3</td>
                                 <td>0.909</td>
                                 <td>0.702</td>
                                 <td>0.765</td>
-                                <td>0.014</td>
+                                <td>5.680</td>
                                 <td>0.713</td>
                                 <td>0.338</td>
                                 <td>0.925</td>
@@ -371,7 +374,7 @@
                                 <td>0.920</td>
                                 <td>0.753</td>
                                 <td>0.805</td>
-                                <td>0.011</td>
+                                <td>0.917</td>
                                 <td>0.768</td>
                                 <td>0.344</td>
                                 <td>0.768</td>
@@ -381,32 +384,40 @@
                                 <td>0.908</td>
                                 <td>0.700</td>
                                 <td>0.774</td>
-                                <td>0.015</td>
+                                <td>6.857</td>
                                 <td>0.753</td>
                                 <td>0.331</td>
-                                <td><b>0.736</b></td>
+                                <td>0.736</td>
                             </tr>
                             <tr>
                                 <td>MiniMax M3</td>
                                 <td>0.847</td>
                                 <td>0.522</td>
                                 <td>0.617</td>
-                                <td>0.022</td>
+                                <td>6.219</td>
                                 <td>0.577</td>
                                 <td>0.299</td>
                                 <td>0.983</td>
                             </tr>
-                            <tr class="setting-row setting-active">
-                                <td colspan="8"><span>S3</span> Active Visual <small>agent-selected views</small></td>
+                            <tr class="setting-row setting-active"><td colspan="8">Active Visual</td></tr>
+                            <tr>
+                                <td>GPT-6 Astra</td>
+                                <td>0.952</td>
+                                <td>0.846</td>
+                                <td>0.882</td>
+                                <td>0.273</td>
+                                <td>0.912</td>
+                                <td>0.350</td>
+                                <td>0.400</td>
                             </tr>
                             <tr>
                                 <td>Fable 5</td>
                                 <td>0.932</td>
                                 <td>0.767</td>
                                 <td>0.822</td>
-                                <td>0.006</td>
+                                <td>0.571</td>
                                 <td>0.832</td>
-                                <td><b>0.349</b></td>
+                                <td>0.349</td>
                                 <td>0.663</td>
                             </tr>
                             <tr>
@@ -414,7 +425,7 @@
                                 <td>0.939</td>
                                 <td>0.796</td>
                                 <td>0.843</td>
-                                <td>0.004</td>
+                                <td>0.431</td>
                                 <td>0.871</td>
                                 <td>0.347</td>
                                 <td>0.611</td>
@@ -424,27 +435,17 @@
                                 <td>0.931</td>
                                 <td>0.760</td>
                                 <td>0.817</td>
-                                <td>0.007</td>
+                                <td>0.755</td>
                                 <td>0.823</td>
                                 <td>0.342</td>
                                 <td>0.864</td>
-                            </tr>
-                            <tr>
-                                <td>GPT-6 Astra</td>
-                                <td><b>0.952</b></td>
-                                <td><b>0.846</b></td>
-                                <td><b>0.882</b></td>
-                                <td><b>0.003</b></td>
-                                <td><b>0.912</b></td>
-                                <td><b>0.349</b></td>
-                                <td><b>0.400</b></td>
                             </tr>
                             <tr>
                                 <td>Kimi K3</td>
                                 <td>0.925</td>
                                 <td>0.740</td>
                                 <td>0.802</td>
-                                <td>0.005</td>
+                                <td>0.627</td>
                                 <td>0.819</td>
                                 <td>0.336</td>
                                 <td>0.685</td>
@@ -454,7 +455,7 @@
                                 <td>0.919</td>
                                 <td>0.729</td>
                                 <td>0.789</td>
-                                <td>0.006</td>
+                                <td>0.619</td>
                                 <td>0.809</td>
                                 <td>0.331</td>
                                 <td>0.711</td>
@@ -464,7 +465,7 @@
                                 <td>0.865</td>
                                 <td>0.600</td>
                                 <td>0.674</td>
-                                <td>0.015</td>
+                                <td>2.419</td>
                                 <td>0.691</td>
                                 <td>0.315</td>
                                 <td>0.853</td>
@@ -474,21 +475,28 @@
                                 <td>0.808</td>
                                 <td>0.447</td>
                                 <td>0.527</td>
-                                <td>0.034</td>
+                                <td>4.204</td>
                                 <td>0.482</td>
                                 <td>0.250</td>
                                 <td>0.974</td>
                             </tr>
-                            <tr class="setting-row setting-full">
-                                <td colspan="8"><span>S4</span> Full 3D Interaction <small>views + geometric
-                                        queries</small></td>
+                            <tr class="setting-row setting-full"><td colspan="8">Full 3D Interaction</td></tr>
+                            <tr>
+                                <td>GPT-6 Astra</td>
+                                <td>0.964</td>
+                                <td>0.881</td>
+                                <td>0.911</td>
+                                <td>0.118</td>
+                                <td>0.956</td>
+                                <td>0.350</td>
+                                <td>0.060</td>
                             </tr>
                             <tr>
                                 <td>Fable 5</td>
                                 <td>0.949</td>
                                 <td>0.818</td>
                                 <td>0.859</td>
-                                <td>0.003</td>
+                                <td>0.257</td>
                                 <td>0.884</td>
                                 <td>0.345</td>
                                 <td>0.557</td>
@@ -498,7 +506,7 @@
                                 <td>0.957</td>
                                 <td>0.842</td>
                                 <td>0.883</td>
-                                <td>0.002</td>
+                                <td>0.228</td>
                                 <td>0.927</td>
                                 <td>0.347</td>
                                 <td>0.473</td>
@@ -508,27 +516,17 @@
                                 <td>0.939</td>
                                 <td>0.788</td>
                                 <td>0.841</td>
-                                <td>0.003</td>
+                                <td>0.263</td>
                                 <td>0.879</td>
                                 <td>0.342</td>
                                 <td>0.677</td>
-                            </tr>
-                            <tr>
-                                <td>GPT-6 Astra</td>
-                                <td><b>0.964</b></td>
-                                <td><b>0.881</b></td>
-                                <td><b>0.911</b></td>
-                                <td><b>0.001</b></td>
-                                <td><b>0.956</b></td>
-                                <td><b>0.350</b></td>
-                                <td><b>0.060</b></td>
                             </tr>
                             <tr>
                                 <td>Kimi K3</td>
                                 <td>0.929</td>
                                 <td>0.747</td>
                                 <td>0.809</td>
-                                <td>0.004</td>
+                                <td>0.378</td>
                                 <td>0.848</td>
                                 <td>0.339</td>
                                 <td>0.749</td>
@@ -538,7 +536,7 @@
                                 <td>0.934</td>
                                 <td>0.763</td>
                                 <td>0.822</td>
-                                <td>0.004</td>
+                                <td>0.434</td>
                                 <td>0.857</td>
                                 <td>0.339</td>
                                 <td>0.750</td>
@@ -548,7 +546,7 @@
                                 <td>0.901</td>
                                 <td>0.694</td>
                                 <td>0.759</td>
-                                <td>0.008</td>
+                                <td>0.782</td>
                                 <td>0.783</td>
                                 <td>0.322</td>
                                 <td>0.588</td>
@@ -558,7 +556,7 @@
                                 <td>0.857</td>
                                 <td>0.578</td>
                                 <td>0.651</td>
-                                <td>0.014</td>
+                                <td>1.354</td>
                                 <td>0.679</td>
                                 <td>0.302</td>
                                 <td>0.821</td>
@@ -568,9 +566,176 @@
                 </div>
                 <p class="table-note">Bold marks the best displayed
                     value. ↑ higher is better; ↓ lower is better.</p>
-                <p class="leaderboard-update-note"><strong>Update:</strong> GPT-6 Astra results were added after the
-                    initial release of the benchmark.</p>
             </div>
+
+            <template id="character-results-fallback">
+                        <tbody>
+                            <tr class="setting-row setting-single"><td colspan="8">Single-view</td></tr>
+                            <tr>
+                                <td>Fable 5.2</td>
+                                <td>0.926</td>
+                                <td>0.823</td>
+                                <td>0.814</td>
+                                <td>0.313</td>
+                                <td>0.862</td>
+                                <td>0.370</td>
+                                <td>2.161</td>
+                            </tr>
+                            <tr>
+                                <td>Gemini 4 Carbon</td>
+                                <td>0.938</td>
+                                <td>0.842</td>
+                                <td>0.828</td>
+                                <td>0.476</td>
+                                <td>0.865</td>
+                                <td>0.377</td>
+                                <td>1.867</td>
+                            </tr>
+                            <tr>
+                                <td>Gemini 4 Argon</td>
+                                <td>0.933</td>
+                                <td>0.827</td>
+                                <td>0.816</td>
+                                <td>0.519</td>
+                                <td>0.862</td>
+                                <td>0.376</td>
+                                <td>1.728</td>
+                            </tr>
+                            <tr>
+                                <td>GPT-6 Astra</td>
+                                <td>0.939</td>
+                                <td>0.820</td>
+                                <td>0.819</td>
+                                <td>0.455</td>
+                                <td>0.817</td>
+                                <td>0.374</td>
+                                <td>3.682</td>
+                            </tr>
+                            <tr class="setting-row setting-multi"><td colspan="8">Multi-view</td></tr>
+                            <tr>
+                                <td>Fable 5.2</td>
+                                <td>0.940</td>
+                                <td>0.850</td>
+                                <td>0.844</td>
+                                <td>0.283</td>
+                                <td>0.867</td>
+                                <td>0.372</td>
+                                <td>2.407</td>
+                            </tr>
+                            <tr>
+                                <td>Gemini 4 Carbon</td>
+                                <td>0.951</td>
+                                <td>0.867</td>
+                                <td>0.856</td>
+                                <td>0.315</td>
+                                <td>0.882</td>
+                                <td>0.366</td>
+                                <td>1.957</td>
+                            </tr>
+                            <tr>
+                                <td>Gemini 4 Argon</td>
+                                <td>0.942</td>
+                                <td>0.857</td>
+                                <td>0.847</td>
+                                <td>0.280</td>
+                                <td>0.860</td>
+                                <td>0.376</td>
+                                <td>2.297</td>
+                            </tr>
+                            <tr>
+                                <td>GPT-6 Astra</td>
+                                <td>0.948</td>
+                                <td>0.863</td>
+                                <td>0.863</td>
+                                <td>0.269</td>
+                                <td>0.869</td>
+                                <td>0.383</td>
+                                <td>5.569</td>
+                            </tr>
+                            <tr class="setting-row setting-active"><td colspan="8">Active Visual</td></tr>
+                            <tr>
+                                <td>Fable 5.2</td>
+                                <td>0.948</td>
+                                <td>0.851</td>
+                                <td>0.862</td>
+                                <td>0.214</td>
+                                <td>0.916</td>
+                                <td>0.376</td>
+                                <td>1.597</td>
+                            </tr>
+                            <tr>
+                                <td>Gemini 4 Carbon</td>
+                                <td>0.956</td>
+                                <td>0.883</td>
+                                <td>0.881</td>
+                                <td>0.150</td>
+                                <td>0.925</td>
+                                <td>0.378</td>
+                                <td>0.992</td>
+                            </tr>
+                            <tr>
+                                <td>Gemini 4 Argon</td>
+                                <td>0.945</td>
+                                <td>0.848</td>
+                                <td>0.831</td>
+                                <td>0.119</td>
+                                <td>0.918</td>
+                                <td>0.377</td>
+                                <td>0.618</td>
+                            </tr>
+                            <tr>
+                                <td>GPT-6 Astra</td>
+                                <td>0.955</td>
+                                <td>0.850</td>
+                                <td>0.858</td>
+                                <td>0.175</td>
+                                <td>0.904</td>
+                                <td>0.387</td>
+                                <td>2.027</td>
+                            </tr>
+                            <tr class="setting-row setting-full"><td colspan="8">Full 3D Interaction</td></tr>
+                            <tr>
+                                <td>Fable 5.2</td>
+                                <td>0.963</td>
+                                <td>0.886</td>
+                                <td>0.892</td>
+                                <td>0.145</td>
+                                <td>0.950</td>
+                                <td>0.376</td>
+                                <td>1.299</td>
+                            </tr>
+                            <tr>
+                                <td>Gemini 4 Carbon</td>
+                                <td>0.962</td>
+                                <td>0.881</td>
+                                <td>0.888</td>
+                                <td>0.145</td>
+                                <td>0.930</td>
+                                <td>0.375</td>
+                                <td>1.010</td>
+                            </tr>
+                            <tr>
+                                <td>Gemini 4 Argon</td>
+                                <td>0.949</td>
+                                <td>0.862</td>
+                                <td>0.858</td>
+                                <td>0.102</td>
+                                <td>0.929</td>
+                                <td>0.378</td>
+                                <td>1.128</td>
+                            </tr>
+                            <tr>
+                                <td>GPT-6 Astra</td>
+                                <td>0.952</td>
+                                <td>0.845</td>
+                                <td>0.859</td>
+                                <td>0.189</td>
+                                <td>0.906</td>
+                                <td>0.379</td>
+                                <td>2.263</td>
+                            </tr>
+                        </tbody>
+            </template>
 
             <h3 class="subhead" id="analysis">Main Results</h3>
             <div class="two-col single-col">
@@ -578,6 +743,13 @@
                     <div class="uni3d-chart" id="uni3dHarnessChart"
                         aria-label="Interactive scatter plot of absolute Uni3D score and relative improvement over Single-view">
                         <div class="uni3d-chart-topbar">
+                            <label class="uni3d-task-label">
+                                <span>Task</span>
+                                <select id="uni3dTask" aria-label="Choose a reconstruction task for the Uni3D chart">
+                                    <option value="object">Object Reconstruction</option>
+                                    <option value="character">Character Reconstruction</option>
+                                </select>
+                            </label>
                             <span class="uni3d-chart-hint">
                                 Tap an agent to focus
                             </span>
@@ -614,7 +786,8 @@
                     </noscript>
 
                     <figcaption>
-                        Uni3D 3D–3D metric relative to Single-view (S1).
+                        Relative improvement = (Uni3D − Single-view Uni3D) / Single-view Uni3D × 100%,
+                        using the same agent and task as the baseline.
                     </figcaption>
                 </figure>
             </div>
@@ -699,32 +872,46 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td>Images</td>
-                                <td>0.9173</td>
-                                <td>0.0150</td>
-                                <td>0.8133</td>
-                                <td>0.9050</td>
+                                <td>Multi-view (MV)</td>
+                                <td>0.917</td>
+                                <td>0.01502</td>
+                                <td>0.813</td>
+                                <td>0.905</td>
                             </tr>
                             <tr>
-                                <td>+ Global</td>
-                                <td>0.9309</td>
-                                <td>0.0103</td>
-                                <td>0.8088</td>
-                                <td>0.7093</td>
-                            </tr>
-                            <tr class="best">
-                                <td>+ Parts</td>
-                                <td>0.9256</td>
-                                <td>0.0099</td>
-                                <td>0.8557</td>
-                                <td>0.4186</td>
+                                <td>MV + Global</td>
+                                <td>0.931</td>
+                                <td>0.01031</td>
+                                <td>0.809</td>
+                                <td>0.709</td>
                             </tr>
                             <tr>
-                                <td>+ Global + Parts</td>
-                                <td>0.9307</td>
-                                <td>0.0084</td>
-                                <td>0.8296</td>
-                                <td>0.5783</td>
+                                <td>MV + Parts</td>
+                                <td>0.926</td>
+                                <td>0.00988</td>
+                                <td>0.856</td>
+                                <td>0.419</td>
+                            </tr>
+                            <tr>
+                                <td>MV + Global + Parts</td>
+                                <td>0.931</td>
+                                <td>0.00836</td>
+                                <td>0.830</td>
+                                <td>0.578</td>
+                            </tr>
+                            <tr>
+                                <td>Active Visual</td>
+                                <td>0.945</td>
+                                <td>0.00725</td>
+                                <td>0.843</td>
+                                <td>0.771</td>
+                            </tr>
+                            <tr>
+                                <td>Full 3D Interaction</td>
+                                <td>0.956</td>
+                                <td>0.00358</td>
+                                <td>0.918</td>
+                                <td>0.517</td>
                             </tr>
                         </tbody>
                     </table>
@@ -767,7 +954,16 @@
             <p class="small-lead">Different harness settings reveal large differences in model calls, MCP calls,
                 reconstruction versions, latency, and cost.</p>
 
-            <div class="main-results-card efficiency-results-card">
+            <div class="main-results-card efficiency-results-card" id="interaction-cost-card">
+                <div class="leaderboard-controls">
+                    <label>
+                        <span>Task</span>
+                        <select id="interactionCostTask" aria-label="Choose a reconstruction task for interaction efficiency">
+                            <option value="object">Object Reconstruction</option>
+                            <option value="character">Character Reconstruction</option>
+                        </select>
+                    </label>
+                </div>
                 <div class="main-results-head" role="region" tabindex="0"
                     aria-label="Interaction efficiency table; swipe horizontally to view all columns">
                     <table class="main-results-table efficiency-results-table">
@@ -776,7 +972,7 @@
                                 <th>Agent</th>
                                 <th>API Calls</th>
                                 <th>MCP Calls</th>
-                                <th>Versions</th>
+                                <th class="efficiency-versions">Versions</th>
                                 <th>Output Tokens ↓</th>
                                 <th>Cost ↓</th>
                                 <th>Latency (s) ↓</th>
@@ -790,299 +986,298 @@
                                 <td>Fable 5</td>
                                 <td>11</td>
                                 <td>–</td>
-                                <td>4.14</td>
+                                <td class="efficiency-versions">4.140</td>
                                 <td>51,846</td>
-                                <td>2.00</td>
-                                <td>382</td>
+                                <td>2.000</td>
+                                <td>382.000</td>
                             </tr>
                             <tr>
                                 <td>Opus 5</td>
                                 <td>12</td>
                                 <td>–</td>
-                                <td>4.32</td>
+                                <td class="efficiency-versions">4.320</td>
                                 <td>101,440</td>
-                                <td>2.04</td>
-                                <td>780</td>
+                                <td>2.040</td>
+                                <td>780.000</td>
                             </tr>
                             <tr>
                                 <td>GPT-5.6 Sol</td>
                                 <td>4</td>
                                 <td>–</td>
-                                <td>4.00</td>
+                                <td class="efficiency-versions">4.000</td>
                                 <td>30,856</td>
-                                <td>1.26*</td>
-                                <td>664</td>
-                            </tr>
-                            <tr>
-                                <td>GPT-6 Astra</td>
-                                <td>4</td>
-                                <td>–</td>
-                                <td>4.01</td>
-                                <td>17,896</td>
-                                <td>1.39*</td>
-                                <td>589</td>
+                                <td>1.260*</td>
+                                <td>664.000</td>
                             </tr>
                             <tr>
                                 <td>Kimi K3</td>
                                 <td>15</td>
                                 <td>–</td>
-                                <td>4.39</td>
+                                <td class="efficiency-versions">4.390</td>
                                 <td>28,199</td>
                                 <td>–</td>
-                                <td>928</td>
+                                <td>928.000</td>
                             </tr>
                             <tr>
                                 <td>Qwen 3.8 Max</td>
                                 <td>4</td>
                                 <td>–</td>
-                                <td>4.41</td>
+                                <td class="efficiency-versions">4.410</td>
                                 <td>39,959</td>
                                 <td>–</td>
-                                <td>758</td>
+                                <td>758.000</td>
                             </tr>
                             <tr>
                                 <td>Gemini 3.1 Pro</td>
                                 <td>4</td>
                                 <td>–</td>
-                                <td>4.57</td>
+                                <td class="efficiency-versions">4.570</td>
                                 <td>–</td>
                                 <td>–</td>
-                                <td>429</td>
+                                <td>429.000</td>
                             </tr>
                             <tr>
                                 <td>MiniMax M3</td>
                                 <td>6</td>
                                 <td>–</td>
-                                <td>6.65</td>
+                                <td class="efficiency-versions">6.650</td>
                                 <td>16,640</td>
                                 <td>–</td>
-                                <td>217</td>
+                                <td>217.000</td>
+                            </tr>
+                            <tr>
+                                <td>GPT-6 Astra</td>
+                                <td>4</td>
+                                <td>–</td>
+                                <td class="efficiency-versions">4.010</td>
+                                <td>17,896</td>
+                                <td>1.390*</td>
+                                <td>589.000</td>
                             </tr>
                             <tr class="setting-row setting-multi">
-                                <td colspan="7"><span>S2</span> Multi-view <small>4 fixed views</small></td>
+                                <td colspan="7"><span>S2</span> Multi-view <small>fixed multi-view</small></td>
                             </tr>
                             <tr>
                                 <td>Fable 5</td>
                                 <td>33</td>
                                 <td>–</td>
-                                <td>4.11</td>
+                                <td class="efficiency-versions">4.110</td>
                                 <td>68,625</td>
-                                <td>2.54</td>
-                                <td>428</td>
+                                <td>2.540</td>
+                                <td>428.000</td>
                             </tr>
                             <tr>
                                 <td>Opus 5</td>
                                 <td>34</td>
                                 <td>–</td>
-                                <td>4.19</td>
+                                <td class="efficiency-versions">4.190</td>
                                 <td>130,053</td>
-                                <td>2.55</td>
-                                <td>946</td>
+                                <td>2.550</td>
+                                <td>946.000</td>
                             </tr>
                             <tr>
                                 <td>GPT-5.6 Sol</td>
                                 <td>4</td>
                                 <td>–</td>
-                                <td>4.00</td>
+                                <td class="efficiency-versions">4.000</td>
                                 <td>34,308</td>
-                                <td>1.47*</td>
-                                <td>744</td>
-                            </tr>
-                            <tr>
-                                <td>GPT-6 Astra</td>
-                                <td>4</td>
-                                <td>–</td>
-                                <td>4.04</td>
-                                <td>19,225</td>
-                                <td>1.56*</td>
-                                <td>643</td>
+                                <td>1.470*</td>
+                                <td>744.000</td>
                             </tr>
                             <tr>
                                 <td>Kimi K3</td>
                                 <td>18</td>
                                 <td>–</td>
-                                <td>4.70</td>
+                                <td class="efficiency-versions">4.700</td>
                                 <td>30,410</td>
                                 <td>–</td>
-                                <td>1,065</td>
+                                <td>1065.000</td>
                             </tr>
                             <tr>
                                 <td>Qwen 3.8 Max</td>
                                 <td>4</td>
                                 <td>–</td>
-                                <td>4.24</td>
+                                <td class="efficiency-versions">4.240</td>
                                 <td>41,173</td>
                                 <td>–</td>
-                                <td>935</td>
+                                <td>935.000</td>
                             </tr>
                             <tr>
                                 <td>Gemini 3.1 Pro</td>
                                 <td>4</td>
                                 <td>–</td>
-                                <td>4.56</td>
+                                <td class="efficiency-versions">4.560</td>
                                 <td>–</td>
                                 <td>–</td>
-                                <td>587</td>
+                                <td>587.000</td>
                             </tr>
                             <tr>
                                 <td>MiniMax M3</td>
                                 <td>6</td>
                                 <td>–</td>
-                                <td>6.81</td>
+                                <td class="efficiency-versions">6.810</td>
                                 <td>18,652</td>
                                 <td>–</td>
-                                <td>356</td>
+                                <td>356.000</td>
+                            </tr>
+                            <tr>
+                                <td>GPT-6 Astra</td>
+                                <td>4</td>
+                                <td>–</td>
+                                <td class="efficiency-versions">4.040</td>
+                                <td>19,225</td>
+                                <td>1.560*</td>
+                                <td>643.000</td>
                             </tr>
                             <tr class="setting-row setting-active">
-                                <td colspan="7"><span>S3</span> Active Visual <small>agent-selected views</small></td>
+                                <td colspan="7"><span>S3</span> Active Visual <small>active visual inspection</small></td>
                             </tr>
                             <tr>
                                 <td>Fable 5</td>
                                 <td>58</td>
                                 <td>51</td>
-                                <td>7.21</td>
+                                <td class="efficiency-versions">7.210</td>
                                 <td>153,361</td>
-                                <td>7.93</td>
-                                <td>860</td>
+                                <td>7.930</td>
+                                <td>860.000</td>
                             </tr>
                             <tr>
                                 <td>Opus 5</td>
                                 <td>116</td>
                                 <td>87</td>
-                                <td>17.20</td>
+                                <td class="efficiency-versions">17.200</td>
                                 <td>328,147</td>
-                                <td>10.74</td>
-                                <td>1,790</td>
+                                <td>10.740</td>
+                                <td>1790.000</td>
                             </tr>
                             <tr>
                                 <td>GPT-5.6 Sol</td>
                                 <td>55</td>
                                 <td>69</td>
-                                <td>15.09</td>
+                                <td class="efficiency-versions">15.090</td>
                                 <td>45,004</td>
-                                <td>3.24*</td>
-                                <td>939</td>
-                            </tr>
-                            <tr>
-                                <td>GPT-6 Astra</td>
-                                <td>29</td>
-                                <td>–</td>
-                                <td>–</td>
-                                <td>13,771</td>
-                                <td>3.05*</td>
-                                <td>612</td>
+                                <td>3.240*</td>
+                                <td>939.000</td>
                             </tr>
                             <tr>
                                 <td>Kimi K3</td>
                                 <td>114</td>
                                 <td>41</td>
-                                <td>12.61</td>
+                                <td class="efficiency-versions">12.610</td>
                                 <td>53,444</td>
                                 <td>–</td>
-                                <td>2,370</td>
+                                <td>2370.000</td>
                             </tr>
                             <tr>
                                 <td>Qwen 3.8 Max</td>
                                 <td>393</td>
                                 <td>55</td>
-                                <td>11.63</td>
+                                <td class="efficiency-versions">11.630</td>
                                 <td>341,310</td>
                                 <td>–</td>
-                                <td>5,400</td>
+                                <td>5400.000</td>
                             </tr>
                             <tr>
                                 <td>Gemini 3.1 Pro</td>
                                 <td>43</td>
                                 <td>37</td>
-                                <td>10.59</td>
+                                <td class="efficiency-versions">10.590</td>
                                 <td>–</td>
                                 <td>–</td>
-                                <td>469</td>
+                                <td>469.000</td>
                             </tr>
                             <tr>
                                 <td>MiniMax M3</td>
                                 <td>431</td>
                                 <td>156</td>
-                                <td>23.87</td>
+                                <td class="efficiency-versions">23.870</td>
                                 <td>115,309</td>
                                 <td>–</td>
-                                <td>6,287</td>
+                                <td>6287.000</td>
+                            </tr>
+                            <tr>
+                                <td>GPT-6 Astra</td>
+                                <td>29</td>
+                                <td>49</td>
+                                <td class="efficiency-versions">8.410</td>
+                                <td>13,771</td>
+                                <td>3.050*</td>
+                                <td>612.000</td>
                             </tr>
                             <tr class="setting-row setting-full">
-                                <td colspan="7"><span>S4</span> Full 3D Interaction <small>views + geometric
-                                        queries</small></td>
+                                <td colspan="7"><span>S4</span> Full 3D Interaction <small>full Blender access</small></td>
                             </tr>
                             <tr>
                                 <td>Fable 5</td>
                                 <td>42</td>
                                 <td>18</td>
-                                <td>7.44</td>
+                                <td class="efficiency-versions">7.440</td>
                                 <td>154,278</td>
-                                <td>6.52</td>
-                                <td>1,064</td>
+                                <td>6.520</td>
+                                <td>1064.000</td>
                             </tr>
                             <tr>
                                 <td>Opus 5</td>
                                 <td>80</td>
                                 <td>34</td>
-                                <td>15.18</td>
+                                <td class="efficiency-versions">15.180</td>
                                 <td>380,011</td>
-                                <td>7.92</td>
-                                <td>1,962</td>
+                                <td>7.920</td>
+                                <td>1962.000</td>
                             </tr>
                             <tr>
                                 <td>GPT-5.6 Sol</td>
                                 <td>70</td>
                                 <td>35</td>
-                                <td>12.31</td>
+                                <td class="efficiency-versions">12.310</td>
                                 <td>50,484</td>
-                                <td>4.54*</td>
-                                <td>1,344</td>
-                            </tr>
-                            <tr>
-                                <td>GPT-6 Astra</td>
-                                <td>29</td>
-                                <td>–</td>
-                                <td>–</td>
-                                <td>14,096</td>
-                                <td>3.36*</td>
-                                <td>712</td>
+                                <td>4.540*</td>
+                                <td>1344.000</td>
                             </tr>
                             <tr>
                                 <td>Kimi K3</td>
                                 <td>75</td>
                                 <td>25</td>
-                                <td>11.72</td>
+                                <td class="efficiency-versions">11.720</td>
                                 <td>54,086</td>
                                 <td>–</td>
-                                <td>2,460</td>
+                                <td>2460.000</td>
                             </tr>
                             <tr>
                                 <td>Qwen 3.8 Max</td>
                                 <td>257</td>
                                 <td>51</td>
-                                <td>8.88</td>
+                                <td class="efficiency-versions">8.880</td>
                                 <td>456,831</td>
                                 <td>–</td>
-                                <td>8,206</td>
+                                <td>8206.000</td>
                             </tr>
                             <tr>
                                 <td>Gemini 3.1 Pro</td>
                                 <td>38</td>
                                 <td>22</td>
-                                <td>6.45</td>
+                                <td class="efficiency-versions">6.450</td>
                                 <td>–</td>
                                 <td>–</td>
-                                <td><b>448</b></td>
+                                <td>448.000</td>
                             </tr>
                             <tr>
                                 <td>MiniMax M3</td>
                                 <td>172</td>
                                 <td>67</td>
-                                <td>10.59</td>
+                                <td class="efficiency-versions">10.590</td>
                                 <td>76,278</td>
                                 <td>–</td>
-                                <td>1,905</td>
+                                <td>1905.000</td>
+                            </tr>
+                            <tr>
+                                <td>GPT-6 Astra</td>
+                                <td>29</td>
+                                <td>53</td>
+                                <td class="efficiency-versions">5.210</td>
+                                <td>14,096</td>
+                                <td>3.360*</td>
+                                <td>712.000</td>
                             </tr>
                         </tbody>
                     </table>
@@ -1091,6 +1286,167 @@
                     session cost where available; * denotes token-based estimates. “–” means not reported or not
                     applicable.</p>
             </div>
+
+            <template id="character-interaction-cost">
+                        <tbody>
+                            <tr class="setting-row setting-single">
+                                <td colspan="6"><span>S1</span> Single-view <small>fixed image</small></td>
+                            </tr>
+                            <tr>
+                                <td>GPT-6 Astra</td>
+                                <td>4.0</td>
+                                <td>0</td>
+                                <td class="efficiency-versions">–</td>
+                                <td>79,538.4</td>
+                                <td>5.0586*</td>
+                                <td>1706.91</td>
+                            </tr>
+                            <tr>
+                                <td>Gemini 4 Argon</td>
+                                <td>–</td>
+                                <td>0</td>
+                                <td class="efficiency-versions">–</td>
+                                <td>188,123.9</td>
+                                <td>–</td>
+                                <td>2712.96</td>
+                            </tr>
+                            <tr>
+                                <td>Gemini 4 Carbon</td>
+                                <td>–</td>
+                                <td>0</td>
+                                <td class="efficiency-versions">–</td>
+                                <td>238,378.4</td>
+                                <td>–</td>
+                                <td>4639.31</td>
+                            </tr>
+                            <tr>
+                                <td>Fable 5.2</td>
+                                <td>4.0</td>
+                                <td>0</td>
+                                <td class="efficiency-versions">–</td>
+                                <td>180,077.4</td>
+                                <td>8.8011</td>
+                                <td>2154.15</td>
+                            </tr>
+                            <tr class="setting-row setting-multi">
+                                <td colspan="6"><span>S2</span> Multi-view <small>fixed multi-view</small></td>
+                            </tr>
+                            <tr>
+                                <td>GPT-6 Astra</td>
+                                <td>4.0</td>
+                                <td>0</td>
+                                <td class="efficiency-versions">–</td>
+                                <td>89,469.0</td>
+                                <td>6.3298*</td>
+                                <td>3000.45</td>
+                            </tr>
+                            <tr>
+                                <td>Gemini 4 Argon</td>
+                                <td>–</td>
+                                <td>0</td>
+                                <td class="efficiency-versions">–</td>
+                                <td>258,906.6</td>
+                                <td>–</td>
+                                <td>4733.61</td>
+                            </tr>
+                            <tr>
+                                <td>Gemini 4 Carbon</td>
+                                <td>–</td>
+                                <td>0</td>
+                                <td class="efficiency-versions">–</td>
+                                <td>231,372.1</td>
+                                <td>–</td>
+                                <td>3812.09</td>
+                            </tr>
+                            <tr>
+                                <td>Fable 5.2</td>
+                                <td>4.2</td>
+                                <td>0</td>
+                                <td class="efficiency-versions">–</td>
+                                <td>202,929.2</td>
+                                <td>11.6757</td>
+                                <td>2735.72</td>
+                            </tr>
+                            <tr class="setting-row setting-active">
+                                <td colspan="6"><span>S3</span> Active Visual <small>active visual inspection</small></td>
+                            </tr>
+                            <tr>
+                                <td>GPT-6 Astra</td>
+                                <td>42.4</td>
+                                <td>65.6</td>
+                                <td class="efficiency-versions">–</td>
+                                <td>38,509.8</td>
+                                <td>5.6566*</td>
+                                <td>1359.76</td>
+                            </tr>
+                            <tr>
+                                <td>Gemini 4 Argon</td>
+                                <td>115.2</td>
+                                <td>–</td>
+                                <td class="efficiency-versions">–</td>
+                                <td>–</td>
+                                <td>–</td>
+                                <td>3656.63</td>
+                            </tr>
+                            <tr>
+                                <td>Gemini 4 Carbon</td>
+                                <td>152.4</td>
+                                <td>–</td>
+                                <td class="efficiency-versions">–</td>
+                                <td>–</td>
+                                <td>–</td>
+                                <td>6843.84</td>
+                            </tr>
+                            <tr>
+                                <td>Fable 5.2</td>
+                                <td>44.3</td>
+                                <td>33.5</td>
+                                <td class="efficiency-versions">–</td>
+                                <td>126,966.7</td>
+                                <td>11.4546</td>
+                                <td>1360.50</td>
+                            </tr>
+                            <tr class="setting-row setting-full">
+                                <td colspan="6"><span>S4</span> Full 3D Interaction <small>full Blender access</small></td>
+                            </tr>
+                            <tr>
+                                <td>GPT-6 Astra</td>
+                                <td>44.7</td>
+                                <td>11.4</td>
+                                <td class="efficiency-versions">–</td>
+                                <td>28,574.9</td>
+                                <td>7.9727*</td>
+                                <td>1188.84</td>
+                            </tr>
+                            <tr>
+                                <td>Gemini 4 Argon</td>
+                                <td>61.2</td>
+                                <td>–</td>
+                                <td class="efficiency-versions">–</td>
+                                <td>–</td>
+                                <td>–</td>
+                                <td>2659.41</td>
+                            </tr>
+                            <tr>
+                                <td>Gemini 4 Carbon</td>
+                                <td>91.7</td>
+                                <td>–</td>
+                                <td class="efficiency-versions">–</td>
+                                <td>–</td>
+                                <td>–</td>
+                                <td>6291.07</td>
+                            </tr>
+                            <tr>
+                                <td>Fable 5.2</td>
+                                <td>47.2</td>
+                                <td>18.5</td>
+                                <td class="efficiency-versions">–</td>
+                                <td>135,965.7</td>
+                                <td>12.4264</td>
+                                <td>1800.49</td>
+                            </tr>
+                        </tbody>
+            </template>
 
             <h3 class="subhead" id="perceptual-evaluation">VLM-based perceptual evaluation</h3>
             <div class="two-col single-col">
@@ -1141,7 +1497,7 @@
         </section>
     </main>
     <script src="config.js"></script>
-    <script src="script.js?v=16c92aa4166e"></script>
+    <script src="script.js?v=73e610c75be9"></script>
 </body>
 
 </html>

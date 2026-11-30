@@ -361,3 +361,9 @@ main{padding-top:64px}
   html{scroll-behavior:auto}
   .site-nav-wrap{transition:none}
 }
+
+.uni3d-chart-topbar{flex-wrap:wrap}
+.uni3d-task-label{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700}
+.uni3d-task-label select{min-height:34px;padding:0 8px;border:1px solid #d7d1e3;border-radius:7px;background:#fff;color:var(--ink);font:inherit}
+
+.efficiency-results-card.is-character-task .efficiency-versions{display:none}
